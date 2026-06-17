@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>ARCHIVE</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Архив</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Архив">
+  <meta name="theme-color" content="#000000">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    body {
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'VT323', 'Courier New', monospace;
+      padding: 0;
+    }
+
+    .vhs-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 3px,
+          rgba(0, 0, 0, 0.08) 3px,
+          rgba(0, 0, 0, 0.08) 6px);
+    }
+
+    .vhs-glitch {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+      background: linear-gradient(90deg,
+          rgba(255, 0, 0, 0.3) 0%,
+          transparent 3%,
+          transparent 97%,
+          rgba(0, 0, 255, 0.3) 100%);
+      animation: chromaticShift 4s infinite;
+    }
+
+    @keyframes chromaticShift {
+
+      0%,
+      100% {
+        transform: translateX(0);
+        opacity: 0.03;
+      }
+
+      25% {
+        transform: translateX(-1px);
+        opacity: 0.06;
+      }
+
+      50% {
+        transform: translateX(0);
+        opacity: 0.03;
+      }
+
+      75% {
+        transform: translateX(1px);
+        opacity: 0.05;
+      }
+    }
+
+    .vhs-flicker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: rgba(255, 255, 255, 0);
+      animation: screenFlicker 6s infinite;
+    }
+
+    @keyframes screenFlicker {
+
+      0%,
+      99.4%,
+      100% {
+        background: rgba(255, 255, 255, 0);
+      }
+
+      99.5% {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      99.7% {
+        background: rgba(255, 255, 255, 0);
+      }
+
+      99.8% {
+        background: rgba(255, 255, 255, 0.03);
+      }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(5, 5, 10, 0.92);
+      border: 2px solid #333;
+      padding: 2rem 1.4rem;
+      width: 100%;
+      box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.9),
+        inset 0 0 40px rgba(0, 0, 0, 0.5),
+        4px 0 0 rgba(255, 0, 0, 0.15),
+        -4px 0 0 rgba(0, 0, 255, 0.1);
+      position: relative;
+      transition: all 0.5s;
+      overflow: hidden;
+    }
+
+    .card.theme-blue {
+      border-color: #223366;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 0, 0, 0.5), 4px 0 0 rgba(0, 100, 255, 0.2), -4px 0 0 rgba(0, 150, 255, 0.15);
+    }
+
+    .card.theme-green {
+      border-color: #225533;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 0, 0, 0.5), 4px 0 0 rgba(0, 200, 50, 0.2), -4px 0 0 rgba(0, 255, 100, 0.1);
+    }
+
+    .card.theme-yellow {
+      border-color: #554422;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 0, 0, 0.5), 4px 0 0 rgba(200, 200, 0, 0.2), -4px 0 0 rgba(255, 255, 50, 0.1);
+    }
+
+    .card.theme-purple {
+      border-color: #442255;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 0, 0, 0.5), 4px 0 0 rgba(150, 0, 200, 0.2), -4px 0 0 rgba(200, 50, 255, 0.1);
+    }
+
+    /* Затемнение для кода Культ */
+    .dark-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .dark-overlay.active {
+      opacity: 1;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: #cc2222;
+      margin-bottom: 0.3rem;
+      text-shadow: 2px 0 rgba(0, 0, 255, 0.25), -1px 0 rgba(255, 0, 0, 0.2), 0 0 6px rgba(200, 20, 20, 0.3);
+      position: relative;
+      transition: all 0.5s;
+    }
+
+    .title.theme-blue {
+      color: #4488cc;
+      text-shadow: 2px 0 rgba(0, 100, 255, 0.3), -1px 0 rgba(0, 150, 255, 0.25), 0 0 8px rgba(50, 120, 220, 0.4);
+    }
+
+    .title.theme-green {
+      color: #44aa55;
+      text-shadow: 2px 0 rgba(0, 150, 50, 0.3), -1px 0 rgba(0, 200, 100, 0.25), 0 0 8px rgba(50, 180, 80, 0.4);
+    }
+
+    .title.theme-yellow {
+      color: #cccc44;
+      text-shadow: 2px 0 rgba(200, 200, 0, 0.3), -1px 0 rgba(255, 255, 50, 0.25), 0 0 8px rgba(220, 220, 60, 0.4);
+    }
+
+    .title.theme-purple {
+      color: #9944cc;
+      text-shadow: 2px 0 rgba(120, 0, 200, 0.3), -1px 0 rgba(180, 50, 255, 0.25), 0 0 8px rgba(160, 60, 220, 0.4);
+    }
+
+    /* Убираем полосу для всех тем кроме красной */
+    .title.no-line::before {
+      display: none !important;
+    }
+
+    .title::before {
+      content: 'АРХИВ';
+      position: absolute;
+      top: 2px;
+      left: 0;
+      width: 100%;
+      color: transparent;
+      background: linear-gradient(180deg, transparent 40%, rgba(255, 255, 255, 0.06) 45%, transparent 50%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: trackingLine 3s infinite;
+    }
+
+    @keyframes trackingLine {
+
+      0%,
+      100% {
+        top: 2px;
+      }
+
+      50% {
+        top: -2px;
+      }
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      color: #882222;
+      margin-bottom: 1.8rem;
+      text-shadow: 0 0 4px rgba(200, 0, 0, 0.3);
+      transition: all 0.5s;
+    }
+
+    .subtitle.theme-blue {
+      color: #335588;
+      text-shadow: 0 0 4px rgba(50, 100, 200, 0.3);
+    }
+
+    .subtitle.theme-green {
+      color: #336644;
+      text-shadow: 0 0 4px rgba(50, 150, 80, 0.3);
+    }
+
+    .subtitle.theme-yellow {
+      color: #665522;
+      text-shadow: 0 0 4px rgba(200, 180, 50, 0.3);
+    }
+
+    .subtitle.theme-purple {
+      color: #553366;
+      text-shadow: 0 0 4px rgba(150, 80, 200, 0.3);
+    }
+
+    .display-area {
+      background: #020205;
+      border: 2px solid #2a2a2a;
+      padding: 1rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: all 0.5s;
+    }
+
+    .display-area.theme-blue {
+      border-color: #223355;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(50, 100, 200, 0.15);
+    }
+
+    .display-area.theme-green {
+      border-color: #224433;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(50, 180, 80, 0.15);
+    }
+
+    .display-area.theme-yellow {
+      border-color: #443322;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(200, 180, 50, 0.15);
+    }
+
+    .display-area.theme-purple {
+      border-color: #332244;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(150, 80, 200, 0.15);
+    }
+
+    .placeholder-text {
+      color: #441111;
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      text-shadow: 0 0 4px rgba(200, 0, 0, 0.2);
+      transition: all 0.5s;
+    }
+
+    .placeholder-text.theme-blue {
+      color: #223355;
+      text-shadow: 0 0 4px rgba(50, 100, 200, 0.2);
+    }
+
+    .placeholder-text.theme-green {
+      color: #224433;
+      text-shadow: 0 0 4px rgba(50, 150, 80, 0.2);
+    }
+
+    .placeholder-text.theme-yellow {
+      color: #443322;
+      text-shadow: 0 0 4px rgba(200, 180, 50, 0.2);
+    }
+
+    .placeholder-text.theme-purple {
+      color: #332244;
+      text-shadow: 0 0 4px rgba(150, 80, 200, 0.2);
+    }
+
+    .secret-link {
+      font-size: 0.8rem;
+      color: #44aacc;
+      text-align: center;
+      word-break: break-all;
+      text-shadow: 0 0 10px rgba(50, 180, 220, 0.6);
+      padding: 0.3rem;
+      cursor: pointer;
+      text-decoration: underline;
+      line-height: 1.5;
+      transition: all 0.5s;
+    }
+
+    .secret-link.theme-blue {
+      color: #66aadd;
+      text-shadow: 0 0 10px rgba(70, 150, 220, 0.7);
+    }
+
+    .secret-link.theme-green {
+      color: #66cc88;
+      text-shadow: 0 0 10px rgba(70, 200, 120, 0.7);
+    }
+
+    .secret-link.theme-yellow {
+      color: #cccc66;
+      text-shadow: 0 0 10px rgba(220, 220, 80, 0.7);
+    }
+
+    .secret-link.theme-purple {
+      color: #bb88dd;
+      text-shadow: 0 0 10px rgba(180, 120, 220, 0.7);
+    }
+
+    .code-text {
+      text-align: center;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #44aacc;
+      padding: 0.5rem;
+      word-break: break-all;
+      text-shadow: 0 0 10px rgba(50, 180, 220, 0.6);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .code-text-large {
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      text-shadow: 0 0 12px rgba(50, 180, 220, 0.7);
+    }
+
+    .code-text-vertical {
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      text-shadow: 0 0 12px rgba(50, 180, 220, 0.7);
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .input-field {
+      width: 100%;
+      background: #050510;
+      border: 2px solid #2a2a2a;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      color: #ff3030;
+      font-family: inherit;
+      letter-spacing: 5px;
+      outline: none;
+      margin-bottom: 1.4rem;
+      text-align: center;
+      caret-color: #ff0000;
+      -webkit-user-select: text;
+      user-select: text;
+      text-shadow: 0 0 6px rgba(255, 0, 0, 0.4);
+      transition: all 0.5s;
+    }
+
+    .input-field::placeholder {
+      color: #331111;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      transition: all 0.5s;
+    }
+
+    .input-field:focus {
+      border-color: #661111;
+      box-shadow: 0 0 12px rgba(255, 0, 0, 0.2), 0 0 20px rgba(255, 0, 0, 0.08);
+      color: #ff4040;
+      transition: all 0.5s;
+    }
+
+    .input-field.theme-blue {
+      border-color: #223355;
+      color: #4488cc;
+      caret-color: #4488cc;
+      text-shadow: 0 0 6px rgba(50, 120, 220, 0.4);
+    }
+
+    .input-field.theme-blue::placeholder {
+      color: #1a2a3a;
+    }
+
+    .input-field.theme-blue:focus {
+      border-color: #335588;
+      box-shadow: 0 0 12px rgba(50, 100, 200, 0.2), 0 0 20px rgba(50, 100, 200, 0.08);
+      color: #5599dd;
+    }
+
+    .input-field.theme-green {
+      border-color: #224433;
+      color: #44aa55;
+      caret-color: #44aa55;
+      text-shadow: 0 0 6px rgba(50, 150, 80, 0.4);
+    }
+
+    .input-field.theme-green::placeholder {
+      color: #1a2a1a;
+    }
+
+    .input-field.theme-green:focus {
+      border-color: #336644;
+      box-shadow: 0 0 12px rgba(50, 150, 80, 0.2), 0 0 20px rgba(50, 150, 80, 0.08);
+      color: #55cc66;
+    }
+
+    .input-field.theme-yellow {
+      border-color: #443322;
+      color: #cccc44;
+      caret-color: #cccc44;
+      text-shadow: 0 0 6px rgba(220, 220, 60, 0.4);
+    }
+
+    .input-field.theme-yellow::placeholder {
+      color: #2a2a1a;
+    }
+
+    .input-field.theme-yellow:focus {
+      border-color: #665522;
+      box-shadow: 0 0 12px rgba(200, 180, 50, 0.2), 0 0 20px rgba(200, 180, 50, 0.08);
+      color: #dddd55;
+    }
+
+    .input-field.theme-purple {
+      border-color: #332244;
+      color: #9944cc;
+      caret-color: #9944cc;
+      text-shadow: 0 0 6px rgba(160, 60, 220, 0.4);
+    }
+
+    .input-field.theme-purple::placeholder {
+      color: #1a1a2a;
+    }
+
+    .input-field.theme-purple:focus {
+      border-color: #553366;
+      box-shadow: 0 0 12px rgba(150, 80, 200, 0.2), 0 0 20px rgba(150, 80, 200, 0.08);
+      color: #bb55dd;
+    }
+
+    .btn {
+      width: 100%;
+      background: #08081a;
+      border: 2px solid #2a2a2a;
+      color: #cc2222;
+      padding: 0.85rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 0.6rem;
+      text-align: center;
+      text-shadow: 0 0 4px rgba(255, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.06), transparent);
+      transition: left 0.4s;
+    }
+
+    .btn:active::after {
+      left: 100%;
+    }
+
+    .btn:active {
+      background: #10102a;
+      border-color: #661111;
+      color: #ff3030;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+      transition: all 0.5s;
+    }
+
+    .btn.theme-blue {
+      border-color: #223355;
+      color: #4488cc;
+      text-shadow: 0 0 4px rgba(50, 120, 220, 0.3);
+    }
+
+    .btn.theme-blue::after {
+      background: linear-gradient(90deg, transparent, rgba(50, 120, 220, 0.06), transparent);
+    }
+
+    .btn.theme-blue:active {
+      background: #0a0a1e;
+      border-color: #335588;
+      color: #5599dd;
+      box-shadow: 0 0 15px rgba(50, 120, 220, 0.2);
+    }
+
+    .btn.theme-green {
+      border-color: #224433;
+      color: #44aa55;
+      text-shadow: 0 0 4px rgba(50, 150, 80, 0.3);
+    }
+
+    .btn.theme-green::after {
+      background: linear-gradient(90deg, transparent, rgba(50, 150, 80, 0.06), transparent);
+    }
+
+    .btn.theme-green:active {
+      background: #0a1a0e;
+      border-color: #336644;
+      color: #55cc66;
+      box-shadow: 0 0 15px rgba(50, 150, 80, 0.2);
+    }
+
+    .btn.theme-yellow {
+      border-color: #443322;
+      color: #cccc44;
+      text-shadow: 0 0 4px rgba(220, 220, 60, 0.3);
+    }
+
+    .btn.theme-yellow::after {
+      background: linear-gradient(90deg, transparent, rgba(220, 220, 60, 0.06), transparent);
+    }
+
+    .btn.theme-yellow:active {
+      background: #1a1a0a;
+      border-color: #665522;
+      color: #dddd55;
+      box-shadow: 0 0 15px rgba(200, 180, 50, 0.2);
+    }
+
+    .btn.theme-purple {
+      border-color: #332244;
+      color: #9944cc;
+      text-shadow: 0 0 4px rgba(160, 60, 220, 0.3);
+    }
+
+    .btn.theme-purple::after {
+      background: linear-gradient(90deg, transparent, rgba(160, 60, 220, 0.06), transparent);
+    }
+
+    .btn.theme-purple:active {
+      background: #1a0a1e;
+      border-color: #553366;
+      color: #bb55dd;
+      box-shadow: 0 0 15px rgba(150, 80, 200, 0.2);
+    }
+
+    .message {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-top: 1rem;
+      min-height: 1.2rem;
+      color: #882222;
+      line-height: 1.6;
+      padding: 0 0.5rem;
+      word-break: break-word;
+      font-weight: 400;
+    }
+
+    .message-large {
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      line-height: 1.7;
+      font-weight: 700;
+      animation: softShake 2.5s ease-in-out infinite;
+    }
+
+    .message-cult {
+      font-size: 1.4rem;
+      letter-spacing: 4px;
+      line-height: 1.8;
+      font-weight: 700;
+      animation: cultShake 0.08s infinite;
+    }
+
+    @keyframes softShake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-0.5px);
+      }
+
+      75% {
+        transform: translateX(0.5px);
+      }
+    }
+
+    @keyframes cultShake {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      15% {
+        transform: translate(-3px, 2px);
+      }
+
+      30% {
+        transform: translate(3px, -2px);
+      }
+
+      45% {
+        transform: translate(-2px, -3px);
+      }
+
+      60% {
+        transform: translate(4px, 1px);
+      }
+
+      75% {
+        transform: translate(-4px, 3px);
+      }
+
+      90% {
+        transform: translate(2px, -1px);
+      }
+    }
+
+    .message-success {
+      color: #22aa44;
+      text-shadow: 0 0 8px rgba(0, 255, 50, 0.4);
+      font-size: 0.85rem;
+    }
+
+    .message-freedom {
+      color: #44aacc;
+      text-shadow: 0 0 10px rgba(50, 180, 220, 0.5);
+      font-size: 0.85rem;
+    }
+
+    .message-control {
+      color: #999999;
+      text-shadow: 0 0 6px rgba(180, 180, 180, 0.3);
+      font-size: 0.85rem;
+    }
+
+    .serial {
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      color: #44aacc;
+      margin-top: 0.8rem;
+      min-height: 0.8rem;
+      text-shadow: 0 0 10px rgba(50, 180, 220, 0.5);
+    }
+
+    .serial-hidden {
+      display: none;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+      margin: 1.2rem 0 0.8rem;
+      transition: all 0.5s;
+    }
+
+    .divider.theme-blue {
+      border-top: 2px solid #1a2233;
+    }
+
+    .divider.theme-green {
+      border-top: 2px solid #1a2a1a;
+    }
+
+    .divider.theme-yellow {
+      border-top: 2px solid #2a2a1a;
+    }
+
+    .divider.theme-purple {
+      border-top: 2px solid #221a2a;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.6rem;
+      letter-spacing: 5px;
+      color: #2a1515;
+      text-transform: uppercase;
+      text-shadow: 0 0 6px rgba(200, 0, 0, 0.2);
+      transition: all 0.5s;
+    }
+
+    .footer-note.theme-blue {
+      color: #152a3a;
+      text-shadow: 0 0 6px rgba(50, 100, 200, 0.2);
+    }
+
+    .footer-note.theme-green {
+      color: #152a1a;
+      text-shadow: 0 0 6px rgba(50, 150, 80, 0.2);
+    }
+
+    .footer-note.theme-yellow {
+      color: #2a2a15;
+      text-shadow: 0 0 6px rgba(200, 180, 50, 0.2);
+    }
+
+    .footer-note.theme-purple {
+      color: #2a152a;
+      text-shadow: 0 0 6px rgba(150, 80, 200, 0.2);
+    }
+
+    .vhs-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+      z-index: 2;
+      animation: vhsLine 3s linear infinite;
+    }
+
+    @keyframes vhsLine {
+      0% {
+        top: -2px;
+      }
+
+      100% {
+        top: 100%;
+      }
+    }
+
+    .shake-strong {
+      display: inline-block;
+      animation: shakeStrong 0.12s infinite;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    @keyframes shakeStrong {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      15% {
+        transform: translate(-2px, 1.5px);
+      }
+
+      30% {
+        transform: translate(2px, -1.5px);
+      }
+
+      45% {
+        transform: translate(-2px, -1px);
+      }
+
+      60% {
+        transform: translate(2px, 1px);
+      }
+
+      75% {
+        transform: translate(-1px, 2px);
+      }
+
+      90% {
+        transform: translate(1px, -2px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="vhs-bg"></div>
+  <div class="vhs-glitch"></div>
+  <div class="vhs-flicker"></div>
+  <div class="vhs-line"></div>
+  <div class="dark-overlay" id="darkOverlay"></div>
+
+  <div class="app-container">
+    <div class="card" id="mainCard">
+      <div class="title" id="mainTitle">Архив</div>
+      <div class="subtitle" id="mainSubtitle">// доступ ограничен //</div>
+
+      <div class="display-area" id="displayArea">
+        <div id="placeholder" class="placeholder-text">[ ожидание ключа ]</div>
+        <div id="secretLink" class="secret-link hidden"></div>
+        <div id="codeDisplay" class="code-text hidden"></div>
+      </div>
+
+      <input type="password" id="passwordInput" class="input-field" placeholder="пароль" autocomplete="off" autofocus>
+
+      <div id="showQrBtn" class="btn">рассекретить</div>
+
+      <div id="messageBox" class="message"></div>
+      <div id="serialBox" class="serial serial-hidden"></div>
+
+      <hr class="divider" id="divider">
+      <div class="footer-note" id="footerNote">Культ следит за тобой.</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const CORRECT_PASSWORD = "пустота";
+      const RESET_PASSWORD = "сброс";
+      const SECRET_LINK = "https://youtu.be/AoteaFbdYNY?si=Jv7q_DP3Or6DW0nN";
+      const LORE_CODES = [
+        "ромб", "круг", "квадрат", "трапеций", "треугольник",
+        "фотон", "бармен", "дельтоид", "калач", "квиди",
+        "цитрапея", "петраций", "борм", "монах", "хуепляс",
+        "культ", "гирс", "элевент", "клык", "геодезия"
+      ];
+      const RESPONSES = {
+        "ромб": {
+          text: "Я ничего не могу сделать с культом. Это лишь твоя вина.",
+          color: "#000000",
+          glow: "0 0 6px #ffffff, 0 0 2px #ffffff, -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff",
+          shake: "soft",
+          large: true
+        },
+        "свобода": {
+          text: "ты уверен что справишься с ответственностью?",
+          color: "#44aacc",
+          glow: "rgba(50,180,220,0.5)",
+          shake: null,
+          large: false
+        },
+        "контроль": {
+          text: "Правильный выбор.",
+          color: "#999999",
+          glow: "rgba(180,180,180,0.3)",
+          shake: null,
+          large: false
+        },
+        "круг": {
+          text: "Это разрывает меня изнутри, как же я устал.",
+          color: "#ff8800",
+          glow: "rgba(255,136,0,0.5)",
+          shake: null,
+          large: false
+        },
+        "квадрат": {
+          text: "Пожалуйста, вернись…",
+          color: "#ff5555",
+          glow: "rgba(255,85,85,0.45)",
+          shake: null,
+          large: false
+        },
+        "трапеций": {
+          text: "Брат…?",
+          color: "#ffffff",
+          glow: "rgba(255,255,255,0.6)",
+          shake: null,
+          large: false
+        },
+        "треугольник": {
+          text: "Отец? Ты гордишься мной или ненавидишь меня?",
+          color: "#bb66ff",
+          glow: "rgba(187,102,255,0.5)",
+          shake: null,
+          large: false
+        },
+        "фотон": {
+          text: "Прости меня.",
+          color: "#777777",
+          glow: "rgba(119,119,119,0.35)",
+          shake: null,
+          large: false
+        },
+        "бармен": {
+          text: "Поверить не могу, что я привязался к тем над кем раньше смеялся.",
+          color: "#d4b886",
+          glow: "rgba(212,184,134,0.45)",
+          shake: null,
+          large: false
+        },
+        "дельтоид": {
+          text: "Сын мой… ты сделал все правильно.",
+          color: "#bbbbbb",
+          glow: "rgba(187,187,187,0.4)",
+          shake: null,
+          large: false
+        },
+        "калач": {
+          text: "Квадрат! Я достаточно силен? Я… заслужил твое уважение…?",
+          color: "#4488ff",
+          glow: "rgba(68,136,255,0.5)",
+          shake: null,
+          large: false
+        },
+        "квиди": {
+          text: "Я так скучаю…",
+          color: "#5a5a5a",
+          glow: "rgba(90,90,90,0.4)",
+          shake: null,
+          large: false
+        },
+        "цитрапея": {
+          text: "Как он там? Я переживаю.",
+          color: "#ff88aa",
+          glow: "rgba(255,136,170,0.45)",
+          shake: null,
+          large: false
+        },
+        "петраций": {
+          text: "Я все еще виню в этом тебя.",
+          color: "#bb9966",
+          glow: "rgba(187,153,102,0.4)",
+          shake: null,
+          large: false
+        },
+        "борм": {
+          text: "Почему…?",
+          color: "#885522",
+          glow: "rgba(136,85,34,0.4)",
+          shake: null,
+          large: false
+        },
+        "монах": {
+          text: "Истина. Способны ли мы ее понять?",
+          color: "#ffff44",
+          glow: "rgba(255,255,68,0.55)",
+          shake: null,
+          large: false
+        },
+        "хуепляс": {
+          text: "…Ты серьезно?",
+          color: "#881133",
+          glow: "rgba(136,17,51,0.4)",
+          shake: null,
+          large: false
+        },
+        "культ": {
+          text: "Время завершить начатое.",
+          color: "#ffffff",
+          glow: "0 0 10px #ff0000, 0 0 20px #000000, -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000, 1px 1px 0 #000000",
+          shake: "cult",
+          large: false,
+          darkOverlay: true
+        },
+        "гирс": {
+          text: "Я не смог стать таким.",
+          color: "#cccc00",
+          glow: "rgba(204,204,0,0.45)",
+          shake: null,
+          large: false
+        },
+        "элевент": {
+          text: "ОНА выбрала ИМЕННО МЕНЯ! ТОЛЬКО Я!",
+          color: "#000000",
+          glow: "0 0 6px #ffffff, 0 0 2px #ffffff, -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff",
+          shake: "strong",
+          large: true
+        },
+        "клык": {
+          text: "Прими истину или умри!",
+          color: "#000000",
+          glow: "0 0 6px #ffffff, 0 0 2px #ffffff, -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff",
+          shake: "soft",
+          large: true
+        },
+        "счёт": {
+          text: "Считать секреты? Странное желание.",
+          color: "#44aacc",
+          glow: "rgba(50,180,220,0.5)",
+          shake: null,
+          large: false,
+          showCounter: true
+        },
+        "счет": {
+          text: "Считать секреты? Странное желание.",
+          color: "#44aacc",
+          glow: "rgba(50,180,220,0.5)",
+          shake: null,
+          large: false,
+          showCounter: true
+        },
+        "геодезия": {
+          text: "Ты способен все изменить. Но как ты воспользуешься этой силой?",
+          color: "#44aacc",
+          glow: "rgba(50,180,220,0.5)",
+          shake: null,
+          large: false
+        },
+        "разум": {
+          text: "11010000 10110110 11010000 10110101 11010001 10000000 11010001 10000010 11010000 10110010 11010000 10110000",
+          color: "#44aacc",
+          glow: "rgba(50,180,220,0.6)",
+          shake: null,
+          large: false,
+          showCode: true,
+          codeLarge: true
+        },
+        "жертва": {
+          text: "описание\nканала\nГеодезии",
+          color: "#44aacc",
+          glow: "rgba(50,180,220,0.6)",
+          shake: null,
+          large: false,
+          showCode: true,
+          codeVertical: true
+        },
+        "синий": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "blue"
+        },
+        "зелёный": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "green"
+        },
+        "зеленый": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "green"
+        },
+        "жёлтый": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "yellow"
+        },
+        "желтый": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "yellow"
+        },
+        "фиолетовый": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "purple"
+        },
+        "красный": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false,
+          theme: "red"
+        },
+        "пустота": {
+          text: null,
+          color: null,
+          glow: null,
+          shake: null,
+          large: false
+        }
+      };
+      var passwordInput = document.getElementById('passwordInput');
+      var showQrBtn = document.getElementById('showQrBtn');
+      var placeholder = document.getElementById('placeholder');
+      var secretLink = document.getElementById('secretLink');
+      var codeDisplay = document.getElementById('codeDisplay');
+      var messageBox = document.getElementById('messageBox');
+      var serialBox = document.getElementById('serialBox');
+      var mainCard = document.getElementById('mainCard');
+      var mainTitle = document.getElementById('mainTitle');
+      var mainSubtitle = document.getElementById('mainSubtitle');
+      var displayArea = document.getElementById('displayArea');
+      var divider = document.getElementById('divider');
+      var footerNote = document.getElementById('footerNote');
+      var darkOverlay = document.getElementById('darkOverlay');
+      var linkVisible = false;
+      var codeVisible = false;
+      var passwordsVisible = false;
+      var discoveredCodes = {};
+      var counterVisible = false;
+      var currentTheme = "red";
+      var themeElements = [
+        mainCard, mainTitle, mainSubtitle, displayArea,
+        placeholder, secretLink, passwordInput, showQrBtn,
+        divider, footerNote
+      ];
+      var themeNames = {
+        "red": "Культ следит за тобой.",
+        "blue": "цвет Геодезии",
+        "green": "База данных",
+        "yellow": "Цвет истины",
+        "purple": "Цвет безопасности"
+      };
+
+      function setTheme(theme) {
+        currentTheme = theme;
+        themeElements.forEach(function(el) {
+          el.classList.remove('theme-blue', 'theme-green', 'theme-yellow', 'theme-purple');
+          if (theme !== 'red') {
+            el.classList.add('theme-' + theme);
+          }
+        });
+        footerNote.textContent = themeNames[theme] || themeNames["red"];
+        // Убираем полосу для всех тем кроме красной
+        if (theme === 'red') {
+          mainTitle.classList.remove('no-line');
+        } else {
+          mainTitle.classList.add('no-line');
+        }
+      }
+
+      function updateCounter() {
+        if (!counterVisible) return;
+        var totalLore = LORE_CODES.length;
+        var discovered = Object.keys(discoveredCodes).length;
+        var remaining = totalLore - discovered;
+        serialBox.classList.remove('serial-hidden');
+        if (remaining === 0) {
+          serialBox.textContent = 'Узнал все секреты? Ты действительно такой, как мне про тебя рассказывали.';
+        } else {
+          serialBox.textContent = 'осталось кодов: ' + remaining;
+        }
+      }
+
+      function showCounter() {
+        counterVisible = true;
+        serialBox.classList.remove('serial-hidden');
+        updateCounter();
+      }
+
+      function hideCounter() {
+        counterVisible = false;
+        serialBox.classList.add('serial-hidden');
+        serialBox.textContent = '';
+      }
+
+      function hideAllDisplays() {
+        placeholder.classList.add('hidden');
+        secretLink.classList.add('hidden');
+        secretLink.textContent = '';
+        codeDisplay.classList.add('hidden');
+        codeDisplay.classList.remove('code-text-large', 'code-text-vertical');
+        linkVisible = false;
+        codeVisible = false;
+      }
+
+      function showLink(url) {
+        hideAllDisplays();
+        secretLink.textContent = url;
+        secretLink.classList.remove('hidden');
+        linkVisible = true;
+      }
+
+      function showCode(text, isLarge, isVertical) {
+        hideAllDisplays();
+        codeDisplay.textContent = text;
+        codeDisplay.classList.remove('hidden');
+        if (isLarge) codeDisplay.classList.add('code-text-large');
+        if (isVertical) codeDisplay.classList.add('code-text-vertical');
+        codeVisible = true;
+      }
+
+      function showPlaceholder() {
+        hideAllDisplays();
+        placeholder.classList.remove('hidden');
+      }
+
+      function setMessage(text, color, glow, shake, large, darkOverlayActive) {
+        messageBox.textContent = '';
+        messageBox.className = 'message';
+        messageBox.style.color = '';
+        messageBox.style.textShadow = '';
+        if (shake === 'cult') {
+          messageBox.classList.add('message-cult');
+        } else if (large) {
+          messageBox.classList.add('message-large');
+        }
+        if (shake === 'strong') {
+          var span = document.createElement('span');
+          span.className = 'shake-strong';
+          span.textContent = text;
+          span.style.color = color || '';
+          span.style.textShadow = glow || '';
+          messageBox.appendChild(span);
+        } else if (shake === 'soft') {
+          messageBox.textContent = text;
+          if (color) messageBox.style.color = color;
+          if (glow) messageBox.style.textShadow = glow;
+        } else {
+          messageBox.textContent = text;
+          if (color) messageBox.style.color = color;
+          if (glow) messageBox.style.textShadow = glow;
+        }
+        // Затемнение
+        if (darkOverlayActive) {
+          darkOverlay.classList.add('active');
+        } else {
+          darkOverlay.classList.remove('active');
+        }
+      }
+
+      function setPasswordsVisible(visible) {
+        passwordsVisible = visible;
+        passwordInput.type = visible ? "text" : "password";
+      }
+
+      function resetAll() {
+        showPlaceholder();
+        passwordInput.value = '';
+        setPasswordsVisible(false);
+        setMessage('', null, null, null, false, false);
+        hideCounter();
+        discoveredCodes = {};
+        darkOverlay.classList.remove('active');
+        setTheme('red');
+        passwordInput.focus();
+      }
+
+      function handleSubmit() {
+        var entered = passwordInput.value.trim();
+        var enteredLower = entered.toLowerCase();
+        if (entered === '') {
+          setMessage('требуется ключ', '#882222', null, null, false, false);
+          if (linkVisible || codeVisible) showPlaceholder();
+          return;
+        }
+        if (enteredLower === RESET_PASSWORD) {
+          resetAll();
+          return;
+        }
+        if (RESPONSES.hasOwnProperty(enteredLower)) {
+          var resp = RESPONSES[enteredLower];
+          if (resp.theme) {
+            showPlaceholder();
+            setTheme(resp.theme);
+            setMessage('', null, null, null, false, false);
+            darkOverlay.classList.remove('active');
+            passwordInput.value = '';
+            passwordInput.focus();
+            return;
+          }
+          if (resp.text === null) {
+            setMessage('ключ принят', '#22aa44', 'rgba(0,255,50,0.4)', null, false, false);
+            showLink(SECRET_LINK);
+          } else if (resp.showCode) {
+            showCode(resp.text, resp.codeLarge || false, resp.codeVertical || false);
+            setMessage('', null, null, null, false, false);
+            if (enteredLower === 'свобода') setPasswordsVisible(true);
+            else if (enteredLower === 'контроль') setPasswordsVisible(false);
+            if (resp.showCounter && !counterVisible) showCounter();
+            if (LORE_CODES.indexOf(enteredLower) !== -1 && !discoveredCodes[enteredLower]) {
+              discoveredCodes[enteredLower] = true;
+              updateCounter();
+            }
+            passwordInput.value = '';
+          } else {
+            showPlaceholder();
+            if (enteredLower === 'свобода') setPasswordsVisible(true);
+            else if (enteredLower === 'контроль') setPasswordsVisible(false);
+            if (resp.showCounter && !counterVisible) showCounter();
+            if (LORE_CODES.indexOf(enteredLower) !== -1 && !discoveredCodes[enteredLower]) {
+              discoveredCodes[enteredLower] = true;
+              updateCounter();
+            }
+            setMessage(resp.text, resp.color, resp.glow, resp.shake, resp.large || false, resp.darkOverlay || false);
+            passwordInput.value = '';
+          }
+          passwordInput.focus();
+          return;
+        }
+        setMessage('отказ в доступе', '#882222', null, null, false, false);
+        if (linkVisible || codeVisible) showPlaceholder();
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+      secretLink.addEventListener('click', function() {
+        if (secretLink.textContent) window.open(secretLink.textContent, '_blank');
+      });
+      secretLink.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        if (secretLink.textContent) {
+          navigator.clipboard.writeText(secretLink.textContent).then(function() {
+            setMessage('ссылка скопирована', '#22aa44', 'rgba(0,255,50,0.3)', null, false, false);
+            setTimeout(function() {
+              if (messageBox.textContent === 'ссылка скопирована') setMessage('', null, null, null, false, false);
+            }, 2000);
+          });
+        }
+      });
+      showQrBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        handleSubmit();
+      });
+      showQrBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        handleSubmit();
+      });
+      passwordInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSubmit();
+        }
+      });
+      passwordInput.addEventListener('input', function() {
+        if (linkVisible || codeVisible) {
+          showPlaceholder();
+          setMessage('', null, null, null, false, false);
+        }
+      });
+      // Изначально красная тема — полоса есть
+      mainTitle.classList.remove('no-line');
+    })();
+  </script>
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
